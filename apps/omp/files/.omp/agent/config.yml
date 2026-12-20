@@ -1,0 +1,11 @@
+modelRoles:
+  default: llamacpp/qwen4
+symbolPreset: nerd
+composer:
+  shape: claude
+theme:
+  dark: titanium
+  light: light
+update:
+  auto: false
+setupVersion: 3

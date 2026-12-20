@@ -1,0 +1,12 @@
+providers:
+  llamacpp:
+    type: llama.cpp
+    baseUrl: http://10.0.0.234:8080/v1
+    apiKey: LLAMA_API_KEY
+    models:
+      - id: qwen4
+        name: Qwen4 35B-A3B
+        reasoning: true
+        input: [text]
+        contextWindow: 32768
+        maxTokens: 8192
