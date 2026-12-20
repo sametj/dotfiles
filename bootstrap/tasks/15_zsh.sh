@@ -33,7 +33,9 @@ install_starship() {
 
 install_zsh_vi_mode_linux() {
   if [[ -d "$HOME/.zsh-vi-mode" ]]; then
-    log "[zsh] zsh-vi-mode already installed."
+    log "[zsh] zsh-vi-mode already installed — updating..."
+    git -C "$HOME/.zsh-vi-mode" pull --ff-only ||
+      warn "[zsh] zsh-vi-mode update failed (not fatal)."
     return
   fi
   log "[zsh] Installing zsh-vi-mode..."
@@ -76,8 +78,8 @@ main() {
 
   log "[zsh] Configuring zsh + starship + plugins..."
 
-  has_cmd zsh  || die "[zsh] zsh is required but not installed."
-  has_cmd git  || die "[zsh] git is required but not installed."
+  has_cmd zsh || die "[zsh] zsh is required but not installed."
+  has_cmd git || die "[zsh] git is required but not installed."
   has_cmd curl || die "[zsh] curl is required but not installed."
 
   install_starship
